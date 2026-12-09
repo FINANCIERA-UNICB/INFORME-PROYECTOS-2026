@@ -158,6 +158,44 @@ footer p{margin:6px 0}
 :focus-visible{outline:2px solid var(--pri2);outline-offset:2px}
 @media(max-width:640px){.row{grid-template-columns:1fr!important}.row .n{text-align:left}nav{padding-left:14px;padding-right:14px}.pad{padding:40px 16px 64px}.hero{padding:40px 16px}.logo-card img{height:90px}.mk{grid-template-columns:1fr}.fab button span{display:none}.fab button{padding:12px}.ag-grid{grid-template-columns:1fr}.ag .hd{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.view.active,.md,.ov.open{animation:none}.bar i{transition:none}.hero,.blob{animation:none}}
+
+/* Navegación adaptable: sin barras de desplazamiento en el menú. */
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+nav{overflow:visible;white-space:normal;gap:12px;padding:10px 24px;align-items:center}
+#navLinks{display:flex;flex:1;min-width:0;flex-wrap:wrap;align-items:center;gap:4px 3px}
+nav a.l{font-size:13px;padding:6px 9px;white-space:nowrap}
+nav .brand{margin-right:0}
+#navToggle{display:none;align-items:center;justify-content:space-between;gap:12px;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--pri);padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer}
+#navToggle svg{flex:none;transition:transform .2s}
+#navToggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+@media(max-width:950px){
+ nav{flex-wrap:wrap;justify-content:space-between;padding:10px 16px;gap:8px}
+ #navToggle{display:flex;max-width:52%}
+ #navCurrent{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #navLinks{display:none;flex-basis:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:4px 0 6px}
+ nav.menu-open #navLinks{display:grid}
+ nav a.l{white-space:normal;text-align:center;border-radius:12px;padding:8px 6px;background:var(--soft);line-height:1.25}
+ nav a.l.on{background:var(--pri);color:var(--on)}
+}
+@media(max-width:520px){
+ nav{padding:8px 12px}
+ nav .brand b{font-size:15px}
+ nav .brand img{height:27px}
+ nav .brand{gap:5px}
+ #navToggle{max-width:54%;padding:7px 8px;font-size:12px}
+ #navLinks{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Resumen de proyección por CU: compacto y consistente con Meta 2026. */
+#prCuSummary th,#prCuSummary td{padding:9px 12px;vertical-align:middle}
+#prCuSummary td.r{white-space:nowrap}
+#prCuSummary .cu-pct{display:flex;align-items:center;justify-content:flex-end;gap:9px}
+#prCuSummary .cu-pct .bar{width:64px;height:7px;flex:none}
+#prCuSummary .cu-pct b{min-width:65px;text-align:right}
+#prCuSummary .cu-pct .bar i{width:var(--w);transition:none}
+#prCuSummary .cu-pct .met{color:var(--t-ok-c)}
+@media(max-width:600px){#prCuSummary th,#prCuSummary td{padding:8px 10px}#prCuSummary .cu-pct .bar{display:none}}
 </style>
 </head>
 <body>
@@ -166,7 +204,10 @@ footer p{margin:6px 0}
 <div id="app">
 <nav id="nav" aria-label="Secciones del informe">
 <a class="brand" href="#inicio"><span class="pill"><img class="mark-img" alt="UNIMINUTO"></span><b>UNIMINUTO<i>.</i></b></a>
-<a class="l" href="#inicio">Inicio</a><a class="l" href="#meta">Meta institucional 2026</a><a class="l" href="#ejecucion">Proyectos en ejecución</a><a class="l" href="#facturacion">Facturación</a><a class="l" href="#proyeccion">Proyección de cumplimiento</a><a class="l" href="#portafolio">Portafolio</a><a class="l" href="#agenda">Agenda estratégica de gestión</a><a class="l" href="#modelo">Modelo de gestión</a><a class="l" href="#manual">Manual de procesos</a><a class="l" href="#y2027">Vigencia 2027 y posteriores</a>
+<button id="navToggle" type="button" aria-controls="navLinks" aria-expanded="false"><span id="navCurrent">Inicio</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div id="navLinks"><a class="l" href="#inicio">Inicio</a><a class="l" href="#meta" title="Meta institucional 2026">Meta 2026</a><a class="l" href="#ejecucion" title="Proyectos en ejecución, suspensión y cierre">Ejecución y cierre</a><a class="l" href="#facturacion">Facturación</a><a class="l" href="#proyeccion" title="Proyección de cumplimiento">Proyección</a><a class="l" href="#portafolio">Portafolio</a><a class="l" href="#agenda" title="Agenda estratégica de gestión">Agenda de gestión</a><a class="l" href="#modelo" title="Modelo de gestión">Modelo</a><a class="l" href="#manual" title="Manual de procesos">Manual</a><a class="l" href="#y2027" title="Vigencia 2027 y posteriores">2027 y posteriores</a>
+<a class="l" href="#ficha" title="Ficha técnica y metodología">Ficha técnica</a>
+</div>
 </nav>
 
 <main>
@@ -180,13 +221,14 @@ footer p{margin:6px 0}
 <h1>Proyectos que generan ingresos y desarrollo para la región</h1>
 </div></div>
 
-<div class="btns"><a class="btn" href="#meta">Ver meta 2026</a><a class="btn o" href="#agenda">Agenda estratégica de gestión</a><a class="btn o" href="#y2027">Vigencia 2027 y posteriores</a></div>
+<p style="max-width:850px">Informe de seguimiento financiero, contractual y estratégico para apoyar la toma de decisiones de la Rectoría Cundinamarca–Boyacá. <br><span class="chip">Corte financiero: 01/12/2026</span><span class="chip">Corte de gestión: 09/12/2026</span><span class="chip">Actualización del HTML: 09/12/2026</span></p>
+<div class="btns"><a class="btn" href="#meta">Ver meta 2026</a><a class="btn o" href="#agenda">Agenda estratégica de gestión</a><a class="btn o" href="#y2027">Vigencia 2027 y posteriores</a><a class="btn o" href="#ficha">Ficha técnica</a></div>
 <div class="stats" id="heroStats"></div>
 </div></header>
 <div class="pad"><div class="w">
 <div class="eyebrow">Resumen ejecutivo</div>
 <h2>El portafolio de un vistazo</h2>
-<p class="sub">Haz clic en cada estado para ir directo al detalle. Valores en millones de pesos: valor total del proyecto y aporte de la entidad. El aporte contratado es un ingreso potencial para UNIMINUTO; solo se cuenta como ingreso cuando aparece registrado en el informe de ingresos.</p>
+<p class="sub">Haz clic en cada estado para ir directo al detalle. Las propuestas identificadas sin gestión activa se conservan como antecedente y no forman parte de la proyección financiera. Valores totales conocidos en millones de pesos: valor total del proyecto y aporte de la entidad. No incluye datos sin valor ni montos en USD. El aporte contratado es un ingreso potencial para UNIMINUTO; solo se cuenta como ingreso cuando aparece registrado en el informe de ingresos.</p>
 <div class="grid" id="resumenCards"></div>
 </div></div>
 </div>
@@ -204,24 +246,24 @@ footer p{margin:6px 0}
 
 <!-- EJECUCIÓN -->
 <div class="view" id="ejecucion"><div class="pad"><div class="w">
-<div class="eyebrow">Proyectos en ejecución</div>
-<h2>Cinco convenios y contratos en ejecución</h2>
+<div class="eyebrow">Proyectos en ejecución, suspensión y cierre</div>
+<h2>Cinco convenios y contratos en ejecución, suspensión y cierre</h2>
 <p class="sub" id="ejSub"></p>
 <div class="tabs" id="cuTabs"></div>
 <div class="tw"><table><thead><tr><th>Proyecto</th><th>CU</th><th>Financiador</th><th class="r">Valor ($M)</th><th>Plazo</th><th class="r">Aporte entidad ($M)</th><th></th></tr></thead><tbody id="ejBody"></tbody><tfoot><tr id="ejFoot"></tr></tfoot></table></div>
-<p class="note">El aporte de la entidad corresponde al valor contratado a cargo del financiador; no equivale a ingreso registrado. Alertas: Desarrollo Económico Zipaquirá registra fin el 05/11/2026 y aún figura en ejecución (prórroga o cierre por validar); Terminal Girardot fase 2 tiene el Otrosí 02 en trámite, con suspensión propuesta para el 06/12.</p>
+<p class="note">El aporte de la entidad corresponde al valor contratado a cargo del financiador; no equivale a ingreso registrado.</p>
 </div></div></div>
 
 <!-- FACTURACIÓN -->
 <div class="view" id="facturacion"><div class="pad"><div class="w">
 <div class="eyebrow">Ejecución financiera</div>
 <h2>Facturación y recursos pendientes frente al aporte contratado</h2>
-<p class="sub">Aporte contratado frente a lo facturado pendiente de incorporación, lo que falta por facturar en 2026 y lo que está por reclasificar, en millones de pesos. Datos del Balance de gestión 2026 (ingresos al 01/12; gestión al 02/12). Los valores con asterisco (*) son estimados, están sujetos a conciliación financiera y no equivalen a ingreso registrado.</p>
+<p class="sub">Aporte contratado frente a lo facturado pendiente de incorporación, lo que falta por facturar en 2026 y lo que está por reclasificar, en millones de pesos. Datos del Balance de gestión 2026 (ingresos al 01/12; gestión al 09/12). Los valores con asterisco (*) corresponden a recursos potenciales, sujetos a pago, compensación, facturación o reclasificación; no equivalen a ingreso registrado. La categoría facturado pendiente incluye facturas en revisión o aval.</p>
 <div class="grid" id="facKpi" style="margin-bottom:16px"></div>
 <div class="card" id="facRows"></div>
-<h3 class="sec">Diferencias entre fuentes por validar</h3>
-<p class="sub" style="margin-bottom:16px">Se presentan tal como aparecen en cada fuente, sin ajustes ni supuestos.</p>
-<div class="card dif" id="facDif"></div>
+<h3 class="sec">Alcance del escenario financiero</h3>
+<p class="sub" style="margin-bottom:16px">Criterios para interpretar los recursos potenciales de cierre de la vigencia.</p>
+<div class="card" id="facDif"></div>
 </div></div></div>
 
 <!-- PROYECCIÓN -->
@@ -230,15 +272,19 @@ footer p{margin:6px 0}
 <h2>Proyección de cumplimiento de la meta 2026</h2>
 <p class="sub" id="prSub"></p>
 <div class="grid" id="prKpi" style="margin-bottom:16px"></div>
+<h3 class="sec" style="margin-top:24px">Proyección de cierre por Centro Universitario</h3>
+<p class="note" style="margin:0 0 12px">Comparación con la meta anual de cada CU. Valores en millones de pesos; el potencial adicional aún no corresponde a ingresos registrados.</p>
+<div class="tw" id="prCuSummary"><table style="min-width:660px" aria-label="Proyección de cierre 2026 por Centro Universitario"><thead><tr><th scope="col">Centro Universitario</th><th scope="col" class="r">Meta ($M)</th><th scope="col" class="r">Registrado ($M)</th><th scope="col" class="r">Potencial adicional* ($M)</th><th scope="col" class="r">Cierre proyectado* ($M)</th><th scope="col" class="r">Cumplimiento potencial*</th></tr></thead><tbody id="prCuBody"></tbody><tfoot id="prCuFoot"></tfoot></table></div>
+<h3 class="sec" style="margin-top:24px">Detalle de recursos del escenario de cierre</h3>
 <div class="tw"><table><thead><tr><th>Concepto / proyecto</th><th>Estado y gestión</th><th class="r">Valor ($M)</th><th class="r">% de la meta</th></tr></thead><tbody id="prBody"></tbody><tfoot id="prFoot"></tfoot></table></div>
-<p class="note">* Estimado sujeto a conciliación financiera, pagos y reconocimiento en 2026; no son ingresos registrados. No se incluyen el tercer pago de Guapucheros ($67,87 M, pendiente por facturar), el saldo de $12 M de Terminal fase 2 (previsto para 2027) ni las propuestas de la vigencia 2027 y posteriores.</p>
+<p class="note">* Estimado sujeto a conciliación financiera, pagos y reconocimiento en 2026; no son ingresos registrados. Se incluye el tercer pago de Guapucheros ($67,872 M), con radicación de factura prevista en diciembre de 2026. No se incluyen el saldo de $12 M de Terminal fase 2 (condicionado a entrega final) ni las propuestas de la vigencia 2027 y posteriores.</p>
 </div></div></div>
 
 <!-- PORTAFOLIO -->
 <div class="view" id="portafolio"><div class="pad"><div class="w">
 <div class="eyebrow">Portafolio completo</div>
 <h2>Propuestas y proyectos por estado</h2>
-<p class="sub">39 registros en el seguimiento: 33 de 2026 y vigencias anteriores, y 6 propuestas con ejecución prevista en 2027 o vigencias posteriores. Valores totales en millones de pesos.</p>
+<p class="sub">39 registros en el seguimiento: 33 de 2026 y vigencias anteriores, y 6 propuestas con ejecución prevista en 2027 o vigencias posteriores. Valores totales en millones de pesos.</p><p class="note" id="pfNote"></p>
 <div class="tabs" id="tabs"></div>
 <div class="tw"><table><thead id="pfHead"></thead><tbody id="pfBody"></tbody></table></div>
 </div></div></div>
@@ -247,7 +293,7 @@ footer p{margin:6px 0}
 <div class="view" id="agenda"><div class="pad"><div class="w">
 <div class="eyebrow">Agenda estratégica de gestión y compromisos institucionales</div>
 <h2>Gestiones pendientes y sus responsables</h2>
-<p class="sub">Actividades que requieren articulación entre los Centros Universitarios, las áreas institucionales y el Área de Proyectos, organizadas por dependencia. Se registran los responsables documentados en la agenda de gestión, sin fechas, prioridades ni niveles de avance adicionales.</p>
+<p class="sub">Actividades que requieren articulación entre los Centros Universitarios, las áreas institucionales y el Área de Proyectos, organizadas por dependencia. Se registran los responsables documentados en la agenda de gestión, sin fechas, prioridades ni niveles de avance adicionales. La agenda es una fuente de seguimiento y puede reflejar tareas previas; para los estados financieros prevalece el corte de gestión del 09/12/2026.</p>
 <div class="grid" id="agStats" style="margin-bottom:18px"></div>
 <div class="tabs" id="agTabs"></div>
 <div class="tabs sm" id="agWho" aria-label="Filtrar por responsable"></div>
@@ -293,13 +339,17 @@ footer p{margin:6px 0}
 <div class="grid" id="y27Cards" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"></div>
 <p class="note">El valor de ECO-IA GIRARDOT (USD 500.000) no se convierte a pesos ni se suma a los totales en COP. Cuando el seguimiento no registra el periodo de ejecución, no se distribuye el valor por vigencia. La <a href="#agenda" style="color:var(--pri2);font-weight:600">agenda de gestión</a> registra además la estructuración de nuevas propuestas de políticas públicas por parte del CU Duitama para la vigencia 2027, sin valor registrado en el seguimiento.</p>
 </div></div></div>
+<!-- FICHA TÉCNICA DATAHUB -->
+<div class="view" id="ficha"><div class="pad"><div class="w">
+<div class="eyebrow">DataHub · Lineamientos v1.1 · Octubre 2026</div><h2>Ficha técnica, fuentes y metodología</h2><p class="sub">Identificación, trazabilidad y criterios de interpretación del informe, de acuerdo con los numerales 6, 7, 8, 9, 12 y 14 de los lineamientos institucionales.</p>
+<div class="grid"><div class="card kpi"><span class="tag">Corte financiero</span><h3 style="margin-top:10px">01/12/2026</h3><p>Ingresos distintos de matrícula 2026</p></div><div class="card kpi"><span class="tag">Corte de gestión</span><h3 style="margin-top:10px">09/12/2026</h3><p>Seguimiento y agenda de gestión</p></div><div class="card kpi"><span class="tag ok">Validación funcional</span><h3 style="margin-top:10px">09/12/2026</h3><p>Información revisada por el responsable funcional</p></div></div><h3 class="sec">Identificación y publicación</h3><div class="tw"><table style="min-width:580px"><thead><tr><th style="width:30%">Campo</th><th>Descripción</th></tr></thead><tbody><tr><td><b>Nombre</b></td><td>Informe interactivo de gestión y seguimiento del Área de Proyectos 2026</td></tr><tr><td><b>Objetivo</b></td><td>Facilitar el seguimiento financiero, contractual y estratégico de proyectos y oportunidades, como soporte para la toma de decisiones institucionales.</td></tr><tr><td><b>Área responsable</b></td><td>Área de Proyectos · Dirección Administrativa y Financiera · Rectoría Cundinamarca–Boyacá</td></tr><tr><td><b>Responsable funcional</b></td><td>Yair Andrés Gutiérrez Garzón · Líder de Proyectos</td></tr><tr><td><b>Contacto institucional</b></td><td><a href="mailto:yair.gutierrez@uniminuto.edu">yair.gutierrez@uniminuto.edu</a></td></tr><tr><td><b>Responsable de actualización</b></td><td>Líder del Área de Proyectos</td></tr><tr><td><b>Usuarios objetivo</b></td><td>Rectoría, directivos, DAF, Planeación y Calidad, direcciones y coordinaciones de los CU y demás dependencias autorizadas.</td></tr><tr><td><b>Alcance</b></td><td>Seis CU de la sede; vigencia 2026, antecedentes históricos y oportunidades 2027 y posteriores. Las propuestas articuladas con otras sedes no equivalen a ingresos de esta Rectoría.</td></tr><tr><td><b>Corte financiero</b></td><td>01/12/2026</td></tr><tr><td><b>Corte de gestión</b></td><td>09/12/2026</td></tr><tr><td><b>Última actualización del HTML</b></td><td>09/12/2026</td></tr><tr><td><b>Periodicidad</b></td><td>Bajo demanda, según disponibilidad de reportes financieros institucionales y novedades documentadas de gestión.</td></tr><tr><td><b>Clasificación</b></td><td>Información de uso institucional.</td></tr><tr><td><b>Alojamiento</b></td><td>GitHub Pages · administrado por el Área de Planeación.</td></tr><tr><td><b>Administración y control de acceso</b></td><td>Área de Planeación. Este HTML estático no incorpora autenticación propia.</td></tr><tr><td><b>Canal institucional</b></td><td>DataHub – Rectoría Cundinamarca–Boyacá</td></tr><tr><td><b>Enlace del informe</b></td><td><a href="https://financiera-unicb.github.io/INFORME-PROYECTOS-2026/" target="_blank" rel="noopener">https://financiera-unicb.github.io/INFORME-PROYECTOS-2026/</a></td></tr><tr><td><b>Autorización de publicación</b></td><td>A cargo del Área de Planeación.</td></tr></tbody></table></div><h3 class="sec">Fuentes de información</h3><div class="tw"><table style="min-width:580px"><thead><tr><th style="width:30%">Campo</th><th>Descripción</th></tr></thead><tbody><tr><td><b>Metas</b></td><td>Plan de Acción Cierre 2026 Área de Proyectos · última versión institucional.</td></tr><tr><td><b>Ingresos y cumplimiento</b></td><td>Ingresos distintos de matrícula 2026. dic 01 2026.xlsb · Pecuniarios 2026-A / 2026-B; Pecuniarios por cuenta; Meta 2026 ER · categoría Ingresos por proyectos.</td></tr><tr><td><b>Proyectos y portafolio</b></td><td>SEGUIMIENTO PROPUESTAS-ROYECTOS.xlsx; expedientes, Balance de gestión y novedades validadas al 09/12/2026.</td></tr><tr><td><b>Facturación y proyección</b></td><td>Informe de indicadores depurados; facturas UMDA 12484, 12492 y 12628; anexo convenio Desarrollo Económico Zipaquirá; soportes CIPALAB y Galardones; Otrosí 02 ajustado del Terminal Girardot; solicitud de reclasificación Terminal Fase 1 del 01/12/2026 y confirmaciones institucionales.</td></tr><tr><td><b>Agenda</b></td><td>AGENDA DE GESTIÓN.xlsx · actualización de seguimiento al 09/12/2026.</td></tr><tr><td><b>Modelo y manual</b></td><td>Modelo de gestión del Área de Proyectos; Manual de procesos versión 2, octubre de 2026.</td></tr><tr><td><b>Oportunidades 2027</b></td><td>Matriz de seguimiento y expedientes de propuestas; fechas de radicación según registro, sin inferir adjudicación.</td></tr></tbody></table></div><h3 class="sec">Diccionario de indicadores y reglas de cálculo</h3><div class="tw"><table style="min-width:580px"><thead><tr><th style="width:30%">Campo</th><th>Descripción</th></tr></thead><tbody><tr><td><b>Ingresos registrados</b></td><td>Suma del ingreso neto 2026-A + 2026-B de la categoría Ingresos por proyectos; incluye reversos. No equivale a facturas emitidas.</td></tr><tr><td><b>Meta y cumplimiento</b></td><td>Meta anual sede = $1.500 M; meta CU = $250 M; meta semestral sede ≈ $750 M. Cumplimiento = ingreso neto / meta correspondiente × 100.</td></tr><tr><td><b>Brecha</b></td><td>Meta menos ingreso registrado; para la proyección, meta menos escenario estimado.</td></tr><tr><td><b>Valor y aporte</b></td><td>Valor total contractual = aporte externo más contrapartida. Aporte externo no equivale a ingreso registrado.</td></tr><tr><td><b>Facturado pendiente de incorporación*</b></td><td>Agrupación del Balance: recursos facturados o con documentos en aval, pendientes de pago, compensación o registro. Excluye partidas ya registradas, conforme a la validación funcional.</td></tr><tr><td><b>Por facturar 2026*</b></td><td>Valores considerados para cierre de la vigencia, no todos los saldos contractuales sin factura.</td></tr><tr><td><b>Por reclasificar*</b></td><td>Recursos cuya imputación contable al indicador aún debe confirmarse.</td></tr><tr><td><b>Potencial adicional*</b></td><td>Suma de las tres categorías anteriores sin duplicidades, sujeta a la materialización de los recursos.</td></tr><tr><td><b>Escenario de cierre*</b></td><td>Ingreso registrado + potencial adicional; cumplimiento potencial = escenario / meta anual × 100. No es recaudo garantizado.</td></tr><tr><td><b>Portafolio</b></td><td>Conteo de registros por estado, incluidos históricos; los registros agrupados no equivalen a contratos individuales. n/d = dato no disponible; no se presume cero. USD se muestra separado y no se agrega a COP.</td></tr><tr><td><b>Filtros y unidades</b></td><td>Filtros por CU (ejecución, suspensión y cierre), estado (portafolio), dependencia/responsable (agenda), fase/actor (manual). Valores monetarios en millones COP, excepto USD explícitos. Barras de facturación representan recursos pendientes considerados frente al aporte, no avance de recaudo.</td></tr></tbody></table></div><h3 class="sec">Alcance y limitaciones</h3><div class="card"><ul><li>Los escenarios financieros son potenciales y no equivalen a ingresos registrados ni garantizados.</li><li>Los 39 registros incluyen antecedentes y oportunidades. Nueve propuestas identificadas en el empalme no tienen gestión activa; sus valores no se incorporan a la proyección.</li><li>Los valores no disponibles no se sustituyen por cero. Los importes en USD se presentan por separado.</li></ul></div><h3 class="sec">Declaración de validación funcional</h3><div class="card"><p>La información presentada en este informe ha sido revisada y validada por el responsable funcional del Área de Proyectos, conforme a las fuentes institucionales, los soportes documentales disponibles y las fechas de corte establecidas.</p><p><b>Responsable:</b> Yair Andrés Gutiérrez Garzón · Líder de Proyectos.</p><p><b>Fecha de validación:</b> 09/12/2026.</p><p><b>Contenidos elaborados con apoyo de IA:</b> revisión y validación humana por el responsable funcional.</p><p><b>Autorización de publicación:</b> Área de Planeación.</p></div><h3 class="sec">Contacto y control de cambios</h3><div class="card"><h3>Área de Proyectos · DAF</h3><p>Contacto funcional: <a href="mailto:yair.gutierrez@uniminuto.edu">yair.gutierrez@uniminuto.edu</a></p><p><b>09/12/2026:</b> actualización de indicadores, estados contractuales, facturación, portafolio, agenda, ficha técnica, fuentes y reglas de cálculo; validación funcional de los contenidos.</p></div></div></div></div>
 </main>
 
 <footer><div class="w"><div class="fl">
 <div class="logo-card"><img class="logo-img" alt="UNIMINUTO Cundinamarca - Boyacá"></div>
 <div>
 <p><b>Seguimiento Área de Proyectos</b> · UNIMINUTO Sede Cundinamarca-Boyacá.</p>
-<p>Fuentes: Ingresos distintos de matrícula 2026, archivo con corte al 1 de diciembre de 2026 y elaboración propia del Área de Proyectos según acervo documental del área.</p>
+<p>Fuente financiera: Ingresos distintos de matrícula 2026, corte 01/12/2026. Seguimiento de gestión: 09/12/2026. Actualización del HTML: 09/12/2026.</p><p><a href="#ficha" style="text-decoration:underline">Ficha técnica, fuentes, metodología y contacto</a> · Validación funcional: 09/12/2026 · Publicación a cargo de Planeación.</p>
 <p>© 2026 Corporación Universitaria Minuto de Dios – UNIMINUTO</p></div></div></div></footer>
 </div>
 
@@ -331,19 +381,19 @@ const SEM_A=cu.reduce((a,c)=>a+c[1],0),SEM_B=cu.reduce((a,c)=>a+c[2],0),ING=SEM_
 const PCT=ING/META*100,GAP=META-ING,conIng=cu.filter(c=>ingCU(c)>0.05).length;
 
 /* proyectos en ejecución: [proyecto, CU, financiador, valor, plazo, aporte entidad] (seguimiento) */
-const ej=[["Desarrollo Económico Zipaquirá","Zipaquirá","Municipio de Zipaquirá",713.590167,"06/02/26 – 05/11/26",499.513116],["CIPALAB","Zipaquirá","Municipio de Zipaquirá",461.428571,"06/02/26 – 31/12/26",323.0],["Funza · Guapucheros","Soacha","Municipio de Funza",323.2,"10/09/26 – 20/12/26",226.24],["Funza · Galardones","Madrid","Municipio de Funza",114.0,"30/10/26 – 29/12/26",79.8],["Diagnóstico Técnico Terminal de Girardot, fase 2","Girardot","Terminal de Transportes de Girardot S.A.",24.0,"24/08/26 – 07/12/26",24.0]];
+const ej=[["Desarrollo Económico Zipaquirá","Zipaquirá","Municipio de Zipaquirá",713.590167,"06/02/26 – 05/11/26 · Terminado, en cierre financiero y liquidación",499.513116],["CIPALAB","Zipaquirá","Municipio de Zipaquirá",461.428571,"06/02/26 – 31/12/26",323.0],["Funza · Guapucheros","Soacha","Municipio de Funza",323.2,"10/09/26 – 20/12/26",226.24],["Funza · Galardones","Madrid","Municipio de Funza",114.0,"30/10/26 – 29/12/26",79.8],["Diagnóstico Técnico Terminal de Girardot, fase 2","Girardot","Terminal de Transportes de Girardot S.A.",24.0,"Inicio 24/08/26 · Suspendido 06/12/26–31/01/27; reinicio 01/02/27",24.0]];
 const EJV=ej.reduce((a,r)=>a+r[3],0),EJA=ej.reduce((a,r)=>a+r[5],0);
 
 /* facturación y recursos pendientes: [proyecto, CU, aporte contratado, facturado pendiente de incorporación*, por facturar 2026*, por reclasificar*, gestión]
-   Fuente: Balance de gestión 2026 (ingresos al 01/12; gestión al 02/12). *Estimados sujetos a conciliación financiera y reconocimiento en 2026. */
-const fa=[["Desarrollo Económico Zipaquirá","Zipaquirá",499.513116,249.72,0,0,"2.º pago ($99,90 M) recibido, en compensación; 3.ª factura avalada, en cargue a SECOP. Fin registrado: 05/11."],
-["CIPALAB","Zipaquirá",323.0,323.0,0,0,"Pagos 1 y 2 ($145,35 M) recibidos, en compensación; 3 facturas ($177,65 M) en aval previo al cargue a SECOP. Fin: 31/12."],
-["Funza · Guapucheros","Soacha",226.24,158.37,0,0,"Pagos 1 y 2 ($158,37 M) en SECOP, pendientes de aceptación y pago; 3.er pago ($67,87 M) pendiente por facturar. Fin: 20/12."],
+   Fuente: Balance de gestión 2026 (ingresos al 01/12; gestión al 09/12). *Estimados sujetos a conciliación financiera y reconocimiento en 2026. */
+const fa=[["Desarrollo Económico Zipaquirá","Zipaquirá",499.513116,249.756558,0,0,"2.º pago ($99,90 M) recibido, en compensación; 3.ª factura UMDA 12628 ($149,85 M), cargada en SECOP II el 02/12, enviada a la entidad, pendiente de aceptación y pago. Ejecución terminada el 05/11; cierre financiero y liquidación en curso."],
+["CIPALAB","Zipaquirá",323.0,323.0,0,0,"Pagos 1 y 2 ($145,35 M) recibidos, en compensación; 3 facturas ($177,65 M) enviadas a la Alcaldía para aval previo al cargue a SECOP. Fin: 31/12."],
+["Funza · Guapucheros","Soacha",226.24,158.368,67.872,0,"Primer pago ($90,496 M) recibido, en compensación; segundo pago ($67,872 M) en SECOP, pendiente de pago; 3.er pago ($67,872 M) pendiente por facturar, con radicación prevista entre el 9 y el 20 de diciembre de 2026. Fin: 20/12."],
 ["Funza · Galardones","Madrid",79.8,0,79.8,0,"Tres facturas ($31,92 M, $23,94 M y $23,94 M) en gestión financiera del CU Madrid. Fin: 29/12."],
-["Terminal Girardot, fase 2","Girardot",24.0,0,12.0,0,"Otrosí 02 en trámite; suspensión propuesta para el 06/12. Pago parcial de $12 M; el saldo de $12 M quedaría por facturar en 2027."],
-["Terminal Girardot, fase 1 (cerrado)","Girardot",26.5,0,0,26.2,"Reclasificación de recursos en gestión (Dirección y área financiera del CU)."],
-["Prototipado Girardot (aporte 2026)","Girardot",4.0,0,0,4.0,"Reclasificación de recursos en gestión; solo $4 M ingresaron en 2026."]];
-const BF=731.08,BPF=91.80,BRC=30.20,POT=BF+BPF+BRC,ESC=ING+POT,PESC=ESC/META*100,BRES=META-ESC;
+["Terminal Girardot, fase 2","Girardot",24.0,0,12.0,0,"Otrosí 02 formalizado según confirmación de Secretaría de Sede; suspensión del 06/12/2026 al 31/01/2027 y reinicio el 01/02/2027. Primer pago de $12 M en gestión, sujeto a factura, informe de avance aprobado y ampliación de garantías; saldo de $12 M contra entrega final, fuera del escenario 2026."],
+["Terminal Girardot, fase 1 (cerrado)","Girardot",26.5,0,0,26.3675,"Solicitud de reclasificación del 01/12/2026, avalada por DAF y Rectoría; traslado de Educación Continua a Proyectos por $26.367.500, pendiente de incorporación al indicador."],
+["Prototipado Girardot (aporte 2026)","Girardot",4.0,0,0,4.0,"Reconocimiento contable de $4 M confirmado el 03/11/2026; pendiente de incorporación al indicador del CU."]];
+const BF=fa.reduce((a,r)=>a+r[3],0),BPF=fa.reduce((a,r)=>a+r[4],0),BRC=fa.reduce((a,r)=>a+r[5],0),POT=BF+BPF+BRC,ESC=ING+POT,PESC=ESC/META*100,BRES=META-ESC;
 const ING_Z=ingCU(cu[0]);
 
 /* ---------- inicio ---------- */
@@ -353,7 +403,7 @@ $("heroStats").innerHTML=[
  ["#meta",GAP,1,"$"," M","Brecha frente a la meta",`Solo Zipaquirá registra ingresos; ${6-conIng} CU sin ingresos netos`]
 ].map(s=>`<a class="st" href="${s[0]}"><big data-n="${s[1]}" data-d="${s[2]}" data-p="${s[3]}" data-s="${s[4]}">0</big><span>${s[5]}</span><em>${s[6]}</em></a>`).join("");
 
-const rc=[["En ejecución",5,f(EJV),f(EJA),"ok","#ejecucion",""],["Cerrados",2,"66,5","46,5","g","#portafolio","Cerrados"],["En gestión",9,"1.453,5","1.453,5","warn","#portafolio","En gestión"],["Terminadas",13,"4.437,7","3.556,2","t","#portafolio","Terminadas"],["Desestimadas",4,"924,0","437,0","bad","#portafolio","Desestimadas"],["Vigencia 2027 y posteriores",6,"4.986,5","4.909,5","","#y2027",""]];
+const rc=[["Ejecución, suspensión y cierre",5,f(EJV),f(EJA),"ok","#ejecucion",""],["Cerrados",2,"66,5","46,5","g","#portafolio","Cerrados"],["Propuestas identificadas sin gestión activa",9,"1.453,5","1.453,5","warn","#portafolio","Propuestas identificadas sin gestión activa"],["Terminadas",13,"4.437,7","3.556,2","t","#portafolio","Terminadas"],["Desestimadas",4,"924,0","437,0","bad","#portafolio","Desestimadas"],["Vigencia 2027 y posteriores",6,"4.986,5","4.909,5","","#y2027",""]];
 $("resumenCards").innerHTML=rc.map(c=>`<a class="card" href="${c[5]}" data-tab="${c[6]}"><span class="tag ${c[4]}">${c[0]}</span><div class="big" style="margin:10px 0 6px" data-n="${c[1]}" data-d="0">0</div><p>Valor total: <b>$${c[2]} M</b></p>${c[3]?`<p>${c[0].startsWith("Vigencia")?"Ingreso potencial":"Aporte entidad"}: <b>$${c[3]} M</b></p>`:""}<span class="go">Ver detalle →</span></a>`).join("")
  +`<a class="card" href="#agenda"><span class="tag t">Agenda de gestión</span><div class="big" style="margin:10px 0 6px" data-n="0" data-d="0" id="rcAg">0</div><p>Gestiones y compromisos institucionales organizados por dependencia.</p><span class="go">Ver agenda →</span></a>`;
 
@@ -363,13 +413,13 @@ $("metaKpi").innerHTML=[
  ["Ingresos registrados",ING,"$"," M",`de $${f(META,0)} M de meta institucional`],
  ["Cumplimiento",PCT,"","%",`Corte anterior (${PREV.fecha}): ${f(PREV.total/META*100)}%`],
  ["Brecha por cerrar",GAP,"$"," M",`Variación frente al corte anterior: +$${f(ING-PREV.total)} M`]
-].map(k=>`<div class="card kpi"><p>${k[0]}</p><div class="big" data-n="${k[1]}" data-d="1" data-p="${k[2]}" data-s="${k[3]}">0</div><small>${k[4]}</small></div>`).join("");
+].map(k=>`<div class="card kpi"><p>${k[0]}</p><div class="big" data-n="${k[1]}" data-d="2" data-p="${k[2]}" data-s="${k[3]}">0</div><small>${k[4]}</small></div>`).join("");
 $("semCard").innerHTML=`<span class="tag t">Por semestre</span>
 <p style="margin-top:12px">2026-A · <b>$${f(SEM_A)} M</b> · ${f(SEM_A/META*100)}% de la meta anual (${f(SEM_A/META_SEM*100)}% de la meta semestral)</p><div class="bar"><i style="--w:${SEM_A/META*100}%"></i></div>
 <p style="margin-top:12px">2026-B · <b>$${f(SEM_B)} M</b> · ${f(SEM_B/META*100)}% de la meta anual (${f(SEM_B/META_SEM*100)}% de la meta semestral)</p><div class="bar"><i class="wn" style="--w:${SEM_B/META*100}%"></i></div>
 <p class="note">La barra muestra el porcentaje sobre la meta anual de $${f(META,0)} M; la meta semestral de la sede es de $${f(META_SEM,0)} M. Fuente: Ingresos distintos de matrícula 2026, corte 1 dic 2026.</p>`;
-$("cuCards").innerHTML=cu.map((c,i)=>{const v=ingCU(c),p=v/META_CU*100;return `<div class="card cuc" tabindex="0" role="button" data-i="${i}" aria-label="Ver detalle del CU ${c[0]}"><div class="ph"><img src="${ASSETS.imgs[c[0]]}" alt="Sede del CU ${c[0]}" loading="lazy"><b>CU ${c[0]}</b></div><div class="bd"><div class="bar"><i class="${p>=100?"ok":""}" style="--w:${Math.max(0,Math.min(p,100))}%"></i></div><div class="n"><span>$${f(v)} M de $${META_CU} M</span><b>${f(p,0)}%</b></div><span class="go">Ver detalle →</span></div></div>`}).join("");
-$("metaNote").textContent=`Meta por CU: $${META_CU} M. Total: $${f(ING)} M de $${f(META,0)} M (${f(PCT)}%). Zipaquirá supera su meta con $${f(ING_Z)} M. Girardot registró $1,5 M en 2026-A, reversados en 2026-B, por lo que su ingreso neto es $0. Chiquinquirá, Duitama, Madrid y Soacha no registran ingresos por proyectos al corte. El Plan de Acción diligenciado reporta 30 % para la sede y 100 % para Zipaquirá; con los ingresos registrados el cálculo es ${f(PCT,2)} % y ${f(ING_Z/META_CU*100,2)} %.`;
+$("cuCards").innerHTML=cu.map((c,i)=>{const v=ingCU(c),p=v/META_CU*100;return `<div class="card cuc" tabindex="0" role="button" data-i="${i}" aria-label="Ver detalle del CU ${c[0]}"><div class="ph"><img src="${ASSETS.imgs[c[0]]}" alt="Sede del CU ${c[0]}" loading="lazy"><b>CU ${c[0]}</b></div><div class="bd"><div class="bar"><i class="${p>=100?"ok":""}" style="--w:${Math.max(0,Math.min(p,100))}%"></i></div><div class="n"><span>$${f(v)} M de $${META_CU} M</span><b>${f(p,2)}%</b></div><span class="go">Ver detalle →</span></div></div>`}).join("");
+$("metaNote").textContent=`Meta por CU: $${META_CU} M. Total: $${f(ING)} M de $${f(META,0)} M (${f(PCT)}%). Zipaquirá supera su meta con $${f(ING_Z)} M. Girardot registró $1,5 M en 2026-A, reversados en 2026-B, por lo que su ingreso neto es $0. Chiquinquirá, Duitama, Madrid y Soacha no registran ingresos por proyectos al corte. `;
 
 /* ---------- ejecución ---------- */
 $("ejSub").innerHTML=`Valor total de <b>$${f(EJV)} M</b>, con aportes contratados de las entidades por <b>$${f(EJA)} M</b>.`;
@@ -378,7 +428,7 @@ function drawEj(){
  const cus=["Todos","Zipaquirá","Soacha","Madrid","Girardot","Duitama","Chiquinquirá"];
  $("cuTabs").innerHTML=cus.map(k=>`<button class="${k==fcu?"on":""}" data-cu="${k}">${k}</button>`).join("");
  const d=ej.filter(r=>fcu=="Todos"||r[1]==fcu);
- $("ejBody").innerHTML=d.length?d.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td class="r">${f(r[3])}</td><td>${r[4]}</td><td class="r">${f(r[5])}</td><td><a href="#facturacion">Facturación →</a></td></tr>`).join(""):`<tr><td colspan="7">Sin proyectos en ejecución en este CU. Es una oportunidad para la meta 2026.</td></tr>`;
+ $("ejBody").innerHTML=d.length?d.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td class="r">${f(r[3])}</td><td>${r[4]}</td><td class="r">${f(r[5])}</td><td><a href="#facturacion">Facturación →</a></td></tr>`).join(""):`<tr><td colspan="7">Sin proyectos en ejecución, suspensión o cierre en este CU.</td></tr>`;
  $("ejFoot").innerHTML=`<td colspan="3">Total</td><td class="r">${f(d.reduce((a,r)=>a+r[3],0))}</td><td></td><td class="r">${f(d.reduce((a,r)=>a+r[5],0))}</td><td></td>`;
  document.querySelectorAll("#cuTabs button").forEach(b=>b.onclick=()=>{fcu=b.dataset.cu;drawEj()});
 }
@@ -389,17 +439,16 @@ $("facKpi").innerHTML=[
  ["Aporte contratado (5 proyectos)",EJA,`Valor total de $${f(EJV)} M`],
  ["Ingresos registrados",ING,`Corte 1 dic 2026 · ${f(PCT,2)}% de la meta`],
  ["Facturado pendiente de incorporación*",BF,"En compensación, aval previo a SECOP o aceptación y pago"],
- ["Por facturar en 2026*",BPF,"Galardones $79,80 M y Terminal fase 2 $12,00 M"],
+ ["Por facturar en 2026*",BPF,"Guapucheros $67,87 M, Galardones $79,80 M y Terminal fase 2 $12,00 M"],
  ["Por reclasificar*",BRC,"Terminal fase 1 y Prototipado Girardot"]
 ].map(k=>`<div class="card kpi"><p>${k[0]}</p><div class="big" data-n="${k[1]}" data-d="2" data-p="$" data-s=" M">0</div><small>${k[2]}</small></div>`).join("");
 $("facRows").innerHTML=fa.map(r=>{const t=r[3]+r[4]+r[5],p=r[2]?Math.min(t/r[2]*100,100):0;const tg=[[r[3],"Facturado pend.*"],[r[4],"Por facturar*"],[r[5],"Por reclasificar*"]].filter(x=>x[0]>0).map(x=>`<span class="tag g">${x[1]} ${f(x[0],2)} M</span>`).join(" ");return `<div class="row" style="grid-template-columns:270px 1fr 150px"><div><b>${r[0]}</b> <span class="tag g">${r[1]}</span><br><span class="note" style="margin:0">${r[6]}</span><br>${tg}</div><div class="bar"><i class="${p>=95?"ok":""}" style="--w:${p}%"></i></div><div class="n">${f(t,2)} de ${f(r[2],2)} · ${f(p,0)}%</div></div>`}).join("");
 $("facDif").innerHTML=`<ul>
-<li><b>Potencial adicional: diferencia entre las diapositivas del Balance.</b> El documento Word y la diapositiva 3 reportan $${f(POT,2)} M (facturado $731,08 M, por facturar $91,80 M y por reclasificar $30,20 M). La diapositiva 4 suma además $67,87 M del tercer pago de Guapucheros, pendiente por facturar, y llega a $920,95 M. Este tablero usa $${f(POT,2)} M; la diferencia está por validar.</li>
-<li><b>Facturado pendiente de incorporación.</b> La suma de los tres proyectos (249,72 + 323,00 + 158,37) es $731,09 M; el Balance reporta $731,08 M. La diferencia es de redondeo.</li>
-<li><b>Terminal de Girardot, fase 2.</b> Otrosí 02 en trámite, con suspensión propuesta para el 06/12. Se toma el pago parcial de $12 M previsto para 2026; el saldo de $12 M quedaría por facturar en 2027 y no se incluye en el escenario.</li>
-<li><b>Terminal fase 1 y Prototipado Girardot.</b> $26,2 M y $4,0 M están en reclasificación. El informe de ingresos no registra ingreso neto para Girardot ($1,5 M en 2026-A reversados en 2026-B).</li>
-<li><b>Plan de Acción.</b> Reporta 30 % para la sede y 100 % para Zipaquirá; con los ingresos registrados el cálculo es ${f(PCT,2)} % y ${f(ING_Z/META_CU*100,2)} %.</li>
-<li><b>Fecha de corte.</b> Ingresos: «Actualizado al 1 diciembre de 2026» (encabezado del archivo); gestión: 02/12/2026 según el Balance. El ingreso neto por proyectos de la Rectoría no varía frente al corte del 23 de noviembre.</li>
+<li><b>Alcance 2026.</b> Potencial adicional de $${f(POT,2)} M, incluido el tercer pago de Guapucheros ($67,872 M), con radicación prevista en diciembre de 2026; se excluyen el saldo de Terminal fase 2 ($12 M) y las oportunidades de 2027 y posteriores.</li>
+<li><b>Recursos en compensación o reclasificación.</b> $${f(99.9026232+145.35+90.496+BRC,2)} M; pendientes de incorporación al indicador oficial.</li>
+<li><b>Recursos pendientes de desembolso.</b> $${f(149.8539348+177.65+67.872+BPF,2)} M, sujetos a las gestiones de facturación, aceptación y pago correspondientes.</li>
+<li><b>Precisión de cálculo.</b> Los totales se calculan antes del redondeo de presentación.</li>
+<li><b>Fechas de corte.</b> Ingresos registrados: 01/12/2026; gestión: 09/12/2026.</li>
 </ul>`;
 
 /* ---------- proyección ---------- */
@@ -409,35 +458,40 @@ $("prKpi").innerHTML=[
  ["Potencial adicional*",POT,POT/META*100,"Pendiente de incorporación, facturación o reclasificación"],
  ["Escenario de cierre*",ESC,PESC,`Brecha restante: $${f(BRES,2)} M`]
 ].map(k=>`<div class="card kpi"><p>${k[0]}</p><div class="big" data-n="${k[2]}" data-d="2" data-s="%">0</div><small>$${f(k[1],2)} M · ${k[3]}</small></div>`).join("");
+// Resumen por CU derivado de las mismas fuentes de la proyección general.
+const prCuRows=cu.map(c=>{const reg=ingCU(c),pot=fa.filter(r=>r[1]===c[0]).reduce((a,r)=>a+r[3]+r[4]+r[5],0),esc=reg+pot;return {cu:c[0],reg,pot,esc,pct:esc/META_CU*100}}).sort((a,b)=>b.pct-a.pct||a.cu.localeCompare(b.cu,"es"));
+$("prCuBody").innerHTML=prCuRows.map(r=>`<tr><td><b>${r.cu==="Duitama"?"Duitama–Sogamoso":r.cu}</b></td><td class="r">${f(META_CU,2)}</td><td class="r">${f(r.reg,2)}</td><td class="r">${f(r.pot,2)}</td><td class="r"><b>${f(r.esc,2)}</b></td><td class="r"><div class="cu-pct"><div class="bar" aria-hidden="true"><i class="${r.pct>=100?"ok":""}" style="--w:${Math.max(0,Math.min(100,r.pct))}%"></i></div><b class="${r.pct>=100?"met":""}">${f(r.pct,2)}%</b></div></td></tr>`).join("");
+$("prCuFoot").innerHTML=`<tr><td>Total sede</td><td class="r">${f(META,2)}</td><td class="r">${f(ING,2)}</td><td class="r">${f(POT,2)}</td><td class="r">${f(ESC,2)}</td><td class="r">${f(PESC,2)}%</td></tr>`;
 const prT=[["Registrado",[["Ingresos por proyectos · CU Zipaquirá","Registrado contablemente al 01/12",ING,"#meta"]]],
-["Facturado pendiente de incorporación*",[["Desarrollo Económico Zipaquirá","2.º pago en compensación; 3.ª factura en cargue a SECOP",249.72,"#facturacion"],["CIPALAB","Pagos 1 y 2 en compensación; 3 facturas en aval previo a SECOP",323.0,"#facturacion"],["Funza · Guapucheros","Pagos 1 y 2 en SECOP, pendientes de aceptación y pago",158.37,"#facturacion"]]],
-["Por facturar en 2026*",[["Funza · Galardones","Tres facturas en gestión financiera del CU Madrid",79.8,"#facturacion"],["Terminal Girardot, fase 2","Pago parcial; Otrosí 02 en trámite",12.0,"#facturacion"]]],
-["Por reclasificar*",[["Terminal Girardot, fase 1","Reclasificación de recursos en gestión",26.2,"#facturacion"],["Prototipado Girardot (aporte 2026)","Reclasificación de recursos en gestión",4.0,"#facturacion"]]]];
+["Facturado pendiente de incorporación*",[["Desarrollo Económico Zipaquirá","2.º pago recibido, en compensación; 3.ª factura en SECOP II, pendiente de aceptación y pago",249.756558,"#facturacion"],["CIPALAB","Pagos 1 y 2 en compensación; 3 facturas en aval previo a SECOP",323.0,"#facturacion"],["Funza · Guapucheros","Primer pago recibido, en compensación; segundo pago en SECOP, pendiente de pago",158.368,"#facturacion"]]],
+["Por facturar en 2026*",[["Funza · Guapucheros (tercer pago)","Pendiente de facturación; radicación prevista en diciembre de 2026",67.872,"#facturacion"],["Funza · Galardones","Tres facturas en gestión financiera del CU Madrid",79.8,"#facturacion"],["Terminal Girardot, fase 2","Pago parcial; Otrosí 02 formalizado, suspensión vigente",12.0,"#facturacion"]]],
+["Por reclasificar*",[["Terminal Girardot, fase 1","Solicitud de reclasificación avalada el 01/12",26.3675,"#facturacion"],["Prototipado Girardot (aporte 2026)","Reconocimiento contable confirmado; pendiente de incorporación",4.0,"#facturacion"]]]];
 $("prBody").innerHTML=prT.map(g=>`<tr class="grp"><td colspan="4">${g[0]}</td></tr>`+g[1].map(r=>`<tr><td><a href="${r[3]}">${r[0]}</a></td><td>${r[1]}</td><td class="r">${f(r[2],2)}</td><td class="r">${f(r[2]/META*100,2)}%</td></tr>`).join("")).join("");
 $("prFoot").innerHTML=`<tr class="sm"><td colspan="2">Subtotal potencial adicional*</td><td class="r">${f(POT,2)}</td><td class="r">${f(POT/META*100,2)}%</td></tr><tr><td colspan="2">Escenario de cierre* (registrado + potencial adicional)</td><td class="r">${f(ESC,2)}</td><td class="r">${f(PESC,2)}%</td></tr><tr class="sm"><td colspan="2">Brecha restante del escenario</td><td class="r">${f(BRES,2)}</td><td class="r">${f(100-PESC,2)}%</td></tr>`;
 
 /* ---------- portafolio ---------- */
 const P={
-"En gestión":{h:["CU","Entidad","Propuesta","Valor ($M)","Estado"],r:[
-["Soacha","Gobernación · Sec. Educación","Rutas pedagógicas de aprendizaje",619.5,"Pendiente información"],
-["Duitama / Chiquinquirá","Guateque · Samacá","Políticas públicas de Mujer, Discapacidad, Envejecimiento y Bienestar Animal",340.0,"Pendiente información"],
-["Soacha","Gobernación de Cundinamarca","Programa Ruta ADN+",300.0,"Pendiente información"],
-["Duitama","Guateque · FONTUR","Plan de Desarrollo Turístico 2026-2035",114.0,"Pendiente información"],
-["Soacha","Soacha","Cooperación para atención psicosocial",40.1,"Pendiente información"],
-["Soacha","Soacha · CEMID","Acompañamiento psicosocial Plan Padrinos",20.0,"Pendiente información"],
-["Zipaquirá","Simijaca","Profesionalización de mujeres, Casa de la Mujer",20.0,"Pendiente información"],
-["Girardot","Anapoima","Observatorio de emprendimiento (100 emprendimientos)","n/d","Pendiente información"],
-["Soacha","Silvania","Fondo de Oportunidades para la Educación Superior (FOES)","n/d","Pendiente información"]]},
+"Propuestas identificadas sin gestión activa":{h:["CU","Entidad","Propuesta","Valor ($M)","Estado"],r:[
+["Soacha","Gobernación · Sec. Educación","Rutas pedagógicas de aprendizaje",619.5,"Sin gestión activa"],
+["Duitama / Chiquinquirá","Guateque · Samacá","Políticas públicas de Mujer, Discapacidad, Envejecimiento y Bienestar Animal",340.0,"Sin gestión activa"],
+["Soacha","Gobernación de Cundinamarca","Programa Ruta ADN+",300.0,"Sin gestión activa"],
+["Duitama","Guateque · FONTUR","Plan de Desarrollo Turístico 2026-2035",114.0,"Sin gestión activa"],
+["Soacha","Soacha","Cooperación para atención psicosocial",40.1,"Sin gestión activa"],
+["Soacha","Soacha · CEMID","Acompañamiento psicosocial Plan Padrinos",20.0,"Sin gestión activa"],
+["Zipaquirá","Simijaca","Profesionalización de mujeres, Casa de la Mujer",20.0,"Sin gestión activa"],
+["Girardot","Anapoima","Observatorio de emprendimiento (100 emprendimientos)","n/d","Sin gestión activa"],
+["Soacha","Silvania","Fondo de Oportunidades para la Educación Superior (FOES)","n/d","Sin gestión activa"]]},
 "Terminadas":{h:["Proyecto / convenio","Referencia","Valor ($M)","Aporte entidad ($M)","Estado"],r:[
 ["SENA · Contrato 1557","2019",985.9,985.9,"Validación para cierre"],["Biblioteca Pública Regional de Zipaquirá","Convenio 115-2017",570.4,570.4,"Validación para cierre"],["CERES Villeta","Convenio 1236 de 2013",422.6,250.0,"Validación para cierre"],["Sec. de la Mujer · Módulo móvil","SM-CDCCO-214-2024",406.1,277.4,"Validación para cierre"],["CERES Guasca","Convenio 1220 de 2013",398.6,250.0,"Validación para cierre"],["Fondo Progresa Zipaquirá","Convenio 545-2025",377.0,263.0,"Validación para cierre"],["Secretaría Zipaquirá · ZIPAPP","Convenio 704-2025",356.9,249.9,"Validación para cierre"],["Fundagedescol · CTI","SCTEI-CD 074-2022",352.2,237.6,"Validación para cierre"],["CERES Pandi","Convenio 717 de 2011",280.8,210.0,"Validación para cierre"],["CERES Medina","Convenio 723",215.0,215.0,"Validación para cierre"],["Fundación Projuventud","FP-060",56.7,31.5,"Validación para cierre"],["Gimnasio Nuevo Bolívar","Convenio 01 · 2025",15.5,15.5,"Validación para cierre"],["CERES Cundinamarca (4 convenios)","564, 1114, 058, 935","n/d","n/d","Validación para cierre"]]},
 "Cerrados":{h:["Proyecto","CU","Entidad","Valor ($M)","Aporte entidad ($M)","Estado"],r:[["Diagnóstico Técnico Terminal de Girardot (fase 1)","Girardot","Terminal de Transportes de Girardot",26.5,26.5,"Pendiente reclasificación de recursos"],["Prototipo de alerta temprana por inundación (Convenio 143-19)","Girardot","Alcaldía de Girardot",40.0,20.0,"Cerrado · solo $4 M ingresaron en 2026 y aplican a la meta; el resto ingresó en vigencias anteriores"]]},
-"Desestimadas":{h:["CU","Entidad","Propuesta","Valor ($M)","Motivo"],r:[["Soacha","Alcaldía de Soacha","Política Pública LGBTIQ+ e Indígena",300.0,"El alcalde no incluirá la política LGBTIQ+"],["Soacha","Alcaldía de Soacha","Política Pública de Espacio Público",285.0,"El alcalde cuenta con otros oferentes con más experiencia"],["Soacha","Alcaldía de Soacha","Política Pública de Seguridad y Convivencia",285.0,"El alcalde cuenta con otros oferentes con más experiencia"],["Duitama","Ramiriquí","Política Pública de Turismo e identidad",54.0,"Desestimado sin respuesta, según el seguimiento. La agenda de gestión registra pendiente la confirmación de aceptación o desestimación por la Coordinación del CU"]]},
-"Vigencia 2027 y posteriores":{h:["CU","Entidad","Propuesta","Valor ($M)","Estado"],r:[["Soacha","Ministerio de Educación Nacional (MEN)","Convocatoria PTIES 2027 – MEN",3513.3,"Radicación registrada 11/12/2026 · ejecución 21/05/2027 – 15/12/2027"],["Zipaquirá","Alcaldía de Zipaquirá","Fondo Progresa 2027 · Ruta de Desarrollo Empresarial y Escalamiento (225 emprendedores)",891.6,"Sin fecha de radicación en el seguimiento · 3 pagos"],["Madrid","Alcaldía de Funza","Vendedores informales Funza",257.1,"Radicada 27/10/2026 · 10 meses"],["Zipaquirá","Alcaldía de Cajicá","Emprendedores Cajicá (Capital Semilla)",164.4,"Radicada 29/09/2026 · 3 pagos"],["Bogotá","Fundación BBVA","Becas Leonardo 2026 (biodigestión, Frigorífico de Zipaquirá)",160.0,"Radicada 19/10/2026 · respuesta esperada en diciembre de 2026"],["Girardot","Alcaldía de Girardot · Convocatoria Cities Deliver","ECO-IA GIRARDOT","USD 500.000","Radicación registrada 29/11/2026 · 24 meses · 2 pagos"]]}};
-let cur="En gestión";
+"Desestimadas":{h:["CU","Entidad","Propuesta","Valor ($M)","Motivo"],r:[["Soacha","Alcaldía de Soacha","Política Pública LGBTIQ+ e Indígena",300.0,"El alcalde no incluirá la política LGBTIQ+"],["Soacha","Alcaldía de Soacha","Política Pública de Espacio Público",285.0,"El alcalde cuenta con otros oferentes con más experiencia"],["Soacha","Alcaldía de Soacha","Política Pública de Seguridad y Convivencia",285.0,"El alcalde cuenta con otros oferentes con más experiencia"],["Duitama","Ramiriquí","Política Pública de Turismo e identidad",54.0,"Desestimada por decisión de gestión: sin respuesta definitiva y sin tiempo suficiente para formalización y ejecución en 2026; no constituye rechazo formal de la Alcaldía."]]},
+"Vigencia 2027 y posteriores":{h:["CU","Entidad","Propuesta","Valor ($M)","Estado"],r:[["Soacha","Ministerio de Educación Nacional (MEN)","Convocatoria PTIES 2027 – MEN",3513.3,"Radicación prevista 11/12/2026 · ejecución 21/05/2027 – 15/12/2027"],["Zipaquirá","Alcaldía de Zipaquirá","Fondo Progresa 2027 · Ruta de Desarrollo Empresarial y Escalamiento (225 emprendedores)",891.6,"Sin fecha de radicación en el seguimiento · 3 pagos"],["Madrid","Alcaldía de Funza","Vendedores informales Funza",257.1,"Radicada 27/10/2026 · 10 meses"],["Zipaquirá","Alcaldía de Cajicá","Emprendedores Cajicá (Capital Semilla)",164.4,"Radicada 29/09/2026 · 3 pagos"],["Bogotá","Fundación BBVA","Becas Leonardo 2026 (biodigestión, Frigorífico de Zipaquirá)",160.0,"Radicada 19/10/2026 · respuesta esperada en diciembre de 2026"],["Girardot","Alcaldía de Girardot · Convocatoria Cities Deliver","ECO-IA GIRARDOT","USD 500.000","Radicación registrada 29/11/2026 · 24 meses · 2 pagos"]]}};
+let cur="Propuestas identificadas sin gestión activa";
 function draw(){
+ $("pfNote").textContent=cur==="Propuestas identificadas sin gestión activa"?"Propuestas identificadas en el empalme del 11 de agosto de 2026, sin información adicional ni avances posteriores documentados, pese a las gestiones de seguimiento. Se conservan como antecedente institucional y no integran el portafolio activo ni las proyecciones financieras.":"";
  $("tabs").innerHTML=Object.keys(P).map(k=>`<button class="${k==cur?"on":""}" data-k="${k}">${k} (${P[k].r.length})</button>`).join("");
  $("pfHead").innerHTML="<tr>"+P[cur].h.map(h=>`<th${/\$M/.test(h)?' class="r"':""}>${h}</th>`).join("")+"</tr>";
- const bi=(cur=="En gestión"||cur=="Desestimadas"||cur=="Vigencia 2027 y posteriores")?2:0;
+ const bi=(cur=="Propuestas identificadas sin gestión activa"||cur=="Desestimadas"||cur=="Vigencia 2027 y posteriores")?2:0;
  $("pfBody").innerHTML=P[cur].r.map(r=>"<tr>"+r.map((c,i)=>{const num=/\$M/.test(P[cur].h[i]);const v=typeof c==="number"?f(c):c;return `<td${num?' class="r"':""}>${i==bi?"<b>"+v+"</b>":v}</td>`}).join("")+"</tr>").join("");
  document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{cur=b.dataset.k;draw()});
 }
@@ -451,16 +505,16 @@ const AG=[
   {t:"Creación del proyecto, elaboración del flujo de caja, ajuste del presupuesto y adición presupuestal para la ejecución financiera.",r:["Dirección del CU"],a:["Área financiera del CU","Dirección Administrativa y Financiera"]}]},
  {d:"Soacha",k:"cu",g:[
   {t:"Traslado del acta de inicio original.",r:["Dirección del CU Madrid"],a:["Líder de proyecto y equipo"]},
-  {t:"Envío de la documentación a la Alcaldía de Funza para subsanar las observaciones del primer desembolso y confirmar su desembolso.",r:["Líder del proyecto","Área financiera del CU"],a:["Área de Proyectos"]},
+  {t:"Seguimiento a la compensación del primer desembolso de Guapucheros, ya recibido.",r:["Líder del proyecto","Área financiera del CU"],a:["Área de Proyectos"]},
   {t:"Liquidación del CERES Choachí.",r:["Dirección del CU"]},
-  {t:"Gestión de la documentación del segundo desembolso del proyecto con la Alcaldía de Funza.",r:["Dirección del CU","Líder del proyecto","Área financiera del CU"],a:["Área de Proyectos"]}]},
+  {t:"Seguimiento al segundo desembolso de Guapucheros, cargado en SECOP y pendiente de pago.",r:["Dirección del CU","Líder del proyecto","Área financiera del CU"],a:["Área de Proyectos"]}]},
  {d:"Girardot",k:"cu",g:[
   {t:"Gestión de reclasificación de recursos del proyecto Convenio 001-2022 con la Alcaldía de Girardot.",r:["Dirección del CU","Área financiera del CU"]},
   {t:"Revisión y gestión del borrador de la propuesta «Observatorio Social y Módulo de Seguridad», enviada a la Alcaldía de Girardot, para validar su alineación con los requerimientos y la proyección institucional.",r:["Equipo del CU"]},
-  {t:"Aval y/o aceptación de la propuesta «ECO-IA GIRARDOT: Ecosistema Rural y Urbano de Formación en Inteligencia Artificial para la Transformación Territorial», presentada a la convocatoria de la Fundación Rockefeller y OpenAI Foundation.",r:["Rectoría","Dirección Administrativa y Financiera"],a:["Área de Proyectos"]},
+  {t:"Seguimiento a la convocatoria de la Fundación Rockefeller y OpenAI Foundation para la propuesta ECO-IA GIRARDOT ya postulada; atención de eventuales subsanaciones.",r:["Rectoría","Dirección Administrativa y Financiera"],a:["Área de Proyectos"]},
   {t:"Gestión de reclasificación de recursos del proyecto «Terminal de Girardot – Fase 1».",r:["Dirección del CU","Área financiera del CU"]}]},
  {d:"Zipaquirá",k:"cu",g:[
-  {t:"Seguimiento y confirmación del segundo desembolso del proyecto «Desarrollo Económico Zipa».",r:["Dirección del CU","Líder del proyecto","Área financiera del CU"]},
+  {t:"Seguimiento a la compensación del segundo desembolso y a la aceptación y pago de la última factura del proyecto «Desarrollo Económico Zipa».",r:["Dirección del CU","Líder del proyecto","Área financiera del CU"]},
   {t:"Gestión del proceso de compensación de la factura del proyecto CIPALAB para la clasificación de los recursos a la meta del CU.",r:["Área financiera del CU"]}]},
  {d:"Duitama",k:"cu",g:[
   {t:"Gestión y estructuración de nuevas propuestas relacionadas con políticas públicas para la vigencia 2027.",r:["Coordinación del CU"],a:["Área de Proyectos"]}]},
@@ -470,7 +524,7 @@ const AG=[
  {d:"Área de Proyectos",k:"ar",ic:"AP",g:[
   {t:"Continuar el acompañamiento, seguimiento y gestión de la facturación de los proyectos, contribuyendo al recaudo de recursos y al cumplimiento de la meta institucional.",r:["Área de Proyectos"]},
   {t:"Fortalecer la gestión y articulación con los CU Girardot, Chiquinquirá, Duitama, Madrid y Soacha para incrementar la generación de ingresos por proyectos.",r:["Área de Proyectos"],x:["CU Girardot","CU Chiquinquirá","CU Duitama","CU Madrid","CU Soacha"]},
-  {t:"Continuar el acompañamiento y seguimiento a los proyectos en ejecución y a las propuestas en gestión.",r:["Área de Proyectos"],a:["Dirección Administrativa y Financiera"]},
+  {t:"Continuar el acompañamiento y seguimiento a los proyectos en ejecución, suspensión y cierre y a las oportunidades activas.",r:["Área de Proyectos"],a:["Dirección Administrativa y Financiera"]},
   {t:"Implementar y estandarizar el proceso y/o procedimiento de proyectos externos, de acuerdo con el manual elaborado y aprobado por la Dirección Administrativa y Financiera (DAF).",r:["Área de Proyectos"]},
   {t:"Elaborar instructivos, manuales y guías para el uso de roles requeridos en la creación de proyectos, teniendo en cuenta la disponibilidad de roles.",r:["Educación Continua"],a:["Área de Proyectos"]}]},
  {d:"Otras acciones en articulación con otras áreas",k:"ar",ic:"OA",g:[
@@ -499,12 +553,12 @@ drawAg();
 
 /* ---------- vigencia 2027 ---------- */
 const y27=[
-{t:"Proyección 2027 · CU Soacha",n:"Convocatoria PTIES 2027 · MEN",cu:"Soacha",e:"Ministerio de Educación Nacional (MEN)",v:3513.301616,a:3513.301616,est:"Proyección 2027. Radicación registrada: 11/12/2026. Sin adjudicación ni contrato registrados.",per:"21 de mayo – 15 de diciembre de 2027",vig:"2027",pen:"Sin gestiones registradas en la agenda. La forma de pago no está registrada.",r:"Sergio Andrés Pachón Olaya",x:["Acompañar a estudiantes de 10.º y 11.º y a bachilleres en el tránsito a la educación superior","Fortalecimiento académico, socioemocional y curricular; tránsito anticipado a la vida universitaria; bienestar, seguimiento y acuerdos con instituciones educativas"],f:"Aporte de la entidad igual al valor total; aporte UNIMINUTO $0 según el seguimiento."},
-{t:"Proyección 2027 · CU Zipaquirá",n:"Fondo Progresa 2027 · Ruta de Desarrollo Empresarial y Escalamiento",cu:"Zipaquirá",e:"Alcaldía de Zipaquirá · Sec. de Desarrollo Económico y Turismo",v:891.597888,a:891.597888,est:"Proyección 2027. Propuesta presentada el 04/09/2026 según el documento; el seguimiento no registra fecha de radicación. Sin adjudicación ni contrato registrados.",per:"No registrado (el seguimiento indica «Sin información»)",vig:"2027, según la denominación de la propuesta",pen:"Registrar fecha de radicación y periodo de ejecución. Sin gestiones en la agenda.",r:"Rafael Ricardo Sánchez Polo",x:["225 emprendedores en 4 etapas: perfilamiento, formación y mentoría, evaluación de resultados, y validación y seguimiento","Pagos: 3 (50%, 20% y 30%, según el documento)"],f:"Aporte de la entidad igual al valor total; aporte UNIMINUTO $0 según el seguimiento."},
-{t:"Proyección 2027 · CU Madrid",n:"Vendedores informales · Funza",cu:"Madrid",e:"Alcaldía de Funza",v:257.1398,a:180.1248,est:"Proyección 2027. Radicada el 27/10/2026. Sin adjudicación ni contrato registrados.",per:"10 meses (inicio no registrado)",vig:"2027, según el seguimiento",pen:"Sin gestiones registradas en la agenda.",r:"Hasblady Barón Patiño",f:"Aporte de UNIMINUTO: $77,0 M."},
-{t:"Proyección 2027 · CU Zipaquirá",n:"Emprendedores Cajicá · Capital Semilla",cu:"Zipaquirá",e:"Alcaldía de Cajicá · Sec. de Desarrollo Económico",v:164.440604,a:164.440604,est:"Proyección 2027. Radicada el 29/09/2026. Sin adjudicación ni contrato registrados.",per:"No registrado (el seguimiento indica «Sin información»). La Etapa II prevé seguimiento a beneficiarios durante 2 años.",vig:"2027, según el seguimiento; la Etapa II se extendería por 2 años. El valor no está desglosado por etapa ni por vigencia.",pen:"Sin gestiones registradas en la agenda.",r:"Rafael Ricardo Sánchez Polo",x:["Etapa I: formación de 60 horas, acompañamiento personalizado y preparación del Elevator Pitch","Etapa II: acompañamiento técnico y seguimiento a beneficiarios durante 2 años","Pagos: 3 (50%, 20% y 30%)"],f:"Las etapas pueden ejecutarse de forma independiente. Aporte UNIMINUTO $0 según el seguimiento."},
-{t:"Proyección 2027 · Bogotá",n:"Becas Leonardo 2026 · Fundación BBVA",cu:"Bogotá",e:"Fundación BBVA",v:160,a:160,est:"Proyección 2027. Radicada el 19/10/2026; en espera de la respuesta de la convocatoria.",per:"No registrado (el seguimiento indica «Sin información»)",vig:"2027, según el seguimiento",pen:"Confirmar la aceptación o desestimación (Dirección de Investigación); respuesta esperada en diciembre de 2026.",r:"Jenifer Paola Garza Puentes",x:["Valorización del contenido ruminal del Frigorífico de Zipaquirá mediante biodigestión anaerobia para generación eléctrica y producción de bioinsumos hortofrutícolas"],f:"No está aceptada ni adjudicada. Aporte UNIMINUTO $0 según el seguimiento."},
-{t:"Proyección 2027 · CU Girardot",n:"ECO-IA GIRARDOT",cu:"Girardot",e:"Alcaldía de Girardot · Convocatoria Cities Deliver",usd:true,v:500000,a:500000,est:"Proyección 2027. Radicación registrada: 29/11/2026. Aval y/o aceptación de la propuesta en gestión según la agenda del CU.",per:"24 meses (inicio no registrado)",vig:"Plurianual: 24 meses. El valor no está distribuido por vigencia.",pen:"Aval y/o aceptación de la propuesta (agenda del CU Girardot). Pagos: 2.",r:"Orlando Arturo Sochimilca Socha",x:["Ecosistema de inteligencia artificial (OpenAI API + RAG) sobre WhatsApp Business API para atender solicitudes ciudadanas de servicios públicos en 11 veredas rurales"],f:"Valor en dólares, sin convertir a pesos. Aporte UNIMINUTO $0 según el seguimiento."}];
+{t:"Proyección 2027 · CU Soacha",n:"Convocatoria PTIES 2027 · MEN",cu:"Soacha",e:"Ministerio de Educación Nacional (MEN)",v:3513.301616,a:3513.301616,est:"Proyección 2027. Fecha prevista de radicación: 11/12/2026. En formulación y consolidación institucional. Sin adjudicación ni contrato registrados.",per:"21 de mayo – 15 de diciembre de 2027",vig:"2027",pen:"Sin gestiones registradas en la agenda. La forma de pago no está registrada.",r:"Responsable identificado en el expediente interno (consulta al Área de Proyectos)",x:["Acompañar a estudiantes de 10.º y 11.º y a bachilleres en el tránsito a la educación superior","Fortalecimiento académico, socioemocional y curricular; tránsito anticipado a la vida universitaria; bienestar, seguimiento y acuerdos con instituciones educativas"],f:"Aporte de la entidad igual al valor total; aporte UNIMINUTO $0 según el seguimiento."},
+{t:"Proyección 2027 · CU Zipaquirá",n:"Fondo Progresa 2027 · Ruta de Desarrollo Empresarial y Escalamiento",cu:"Zipaquirá",e:"Alcaldía de Zipaquirá · Sec. de Desarrollo Económico y Turismo",v:891.597888,a:891.597888,est:"Proyección 2027. Propuesta presentada el 04/09/2026 según el documento; el seguimiento no registra fecha de radicación. Sin adjudicación ni contrato registrados.",per:"No registrado (el seguimiento indica «Sin información»)",vig:"2027, según la denominación de la propuesta",pen:"Registrar fecha de radicación y periodo de ejecución. Sin gestiones en la agenda.",r:"Responsable identificado en el expediente interno (consulta al Área de Proyectos)",x:["225 emprendedores en 4 etapas: perfilamiento, formación y mentoría, evaluación de resultados, y validación y seguimiento","Pagos: 3 (50%, 20% y 30%, según el documento)"],f:"Aporte de la entidad igual al valor total; aporte UNIMINUTO $0 según el seguimiento."},
+{t:"Proyección 2027 · CU Madrid",n:"Vendedores informales · Funza",cu:"Madrid",e:"Alcaldía de Funza",v:257.1398,a:180.1248,est:"Proyección 2027. Radicada el 27/10/2026. Sin adjudicación ni contrato registrados.",per:"10 meses (inicio no registrado)",vig:"2027, según el seguimiento",pen:"Sin gestiones registradas en la agenda.",r:"Responsable identificado en el expediente interno (consulta al Área de Proyectos)",f:"Aporte de UNIMINUTO: $77,0 M."},
+{t:"Proyección 2027 · CU Zipaquirá",n:"Emprendedores Cajicá · Capital Semilla",cu:"Zipaquirá",e:"Alcaldía de Cajicá · Sec. de Desarrollo Económico",v:164.440604,a:164.440604,est:"Proyección 2027. Radicada el 29/09/2026. Sin adjudicación ni contrato registrados.",per:"No registrado (el seguimiento indica «Sin información»). La Etapa II prevé seguimiento a beneficiarios durante 2 años.",vig:"2027, según el seguimiento; la Etapa II se extendería por 2 años. El valor no está desglosado por etapa ni por vigencia.",pen:"Sin gestiones registradas en la agenda.",r:"Responsable identificado en el expediente interno (consulta al Área de Proyectos)",x:["Etapa I: formación de 60 horas, acompañamiento personalizado y preparación del Elevator Pitch","Etapa II: acompañamiento técnico y seguimiento a beneficiarios durante 2 años","Pagos: 3 (50%, 20% y 30%)"],f:"Las etapas pueden ejecutarse de forma independiente. Aporte UNIMINUTO $0 según el seguimiento."},
+{t:"Proyección 2027 · Bogotá",n:"Becas Leonardo 2026 · Fundación BBVA",cu:"Bogotá",e:"Fundación BBVA",v:160,a:160,est:"Proyección 2027. Radicada el 19/10/2026; en espera de la respuesta de la convocatoria.",per:"No registrado (el seguimiento indica «Sin información»)",vig:"2027, según el seguimiento",pen:"Confirmar la aceptación o desestimación (Dirección de Investigación); respuesta esperada en diciembre de 2026.",r:"Responsable identificado en el expediente interno (consulta al Área de Proyectos)",x:["Valorización del contenido ruminal del Frigorífico de Zipaquirá mediante biodigestión anaerobia para generación eléctrica y producción de bioinsumos hortofrutícolas"],f:"No está aceptada ni adjudicada. Aporte UNIMINUTO $0 según el seguimiento."},
+{t:"Proyección 2027 · CU Girardot",n:"ECO-IA GIRARDOT",cu:"Girardot",e:"Alcaldía de Girardot · Convocatoria Cities Deliver",usd:true,v:500000,a:500000,est:"Proyección 2027. Radicación registrada: 29/11/2026. Propuesta postulada, en seguimiento a la convocatoria.",per:"24 meses (inicio no registrado)",vig:"Plurianual: 24 meses. El valor no está distribuido por vigencia.",pen:"Seguimiento a la convocatoria y eventuales subsanaciones. Pagos: 2.",r:"Responsable identificado en el expediente interno (consulta al Área de Proyectos)",x:["Ecosistema de inteligencia artificial (OpenAI API + RAG) sobre WhatsApp Business API para atender solicitudes ciudadanas de servicios públicos en 11 veredas rurales"],f:"Valor en dólares, sin convertir a pesos. Aporte UNIMINUTO $0 según el seguimiento."}];
 const cop=y27.filter(x=>!x.usd),sm=k=>cop.reduce((a,x)=>a+x[k],0);
 $("y27Stats").innerHTML=[["Propuestas",y27.length,0,""],["Valor total en COP ($M)",sm("v"),1,"$"],["Ingreso potencial en COP ($M)",sm("a"),1,"$"]].map(s=>`<div class="card"><p>${s[0]}</p><div class="big" data-n="${s[1]}" data-d="${s[2]}" data-p="${s[3]}">0</div></div>`).join("")+`<div class="card"><p>Propuesta en dólares</p><div class="big" style="font-size:30px">USD 500.000</div></div>`;
 const mny=(v,u)=>u?`USD ${v.toLocaleString("es-CO")}`:`$${f(v)} M`;
@@ -559,13 +613,20 @@ drawM();
 /* ---------- pestañas (una vista a la vez) ---------- */
 const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function count(el){const n=+el.dataset.n,d=+el.dataset.d||0,p=el.dataset.p||"",s=el.dataset.s||"";if(rm){el.textContent=p+f(n,d)+s;return}let t0;const step=t=>{t0=t0||t;const k=Math.min((t-t0)/1300,1),v=n*(1-Math.pow(1-k,3));el.textContent=p+f(v,d)+s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
-const VIEWS=["inicio","meta","ejecucion","facturacion","proyeccion","portafolio","agenda","modelo","manual","y2027"];
+const VIEWS=["inicio","meta","ejecucion","facturacion","proyeccion","portafolio","agenda","modelo","manual","y2027","ficha"];
 const navLinks=[...document.querySelectorAll("nav a.l")];
+const navToggle=$("navToggle");
+function setNavOpen(open){$("nav").classList.toggle("menu-open",open);navToggle.setAttribute("aria-expanded",String(open));}
+navToggle.addEventListener("click",()=>setNavOpen(navToggle.getAttribute("aria-expanded")!=="true"));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&navToggle.getAttribute("aria-expanded")==="true"){setNavOpen(false);navToggle.focus();}});
+document.addEventListener("click",e=>{if(!$("nav").contains(e.target))setNavOpen(false)});
+
 function showView(id,push=true){
  if(id=="resumen")id="inicio";
  if(!VIEWS.includes(id))id="inicio";
  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==id));
- navLinks.forEach(a=>{const on=a.getAttribute("href")=="#"+id;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");if(on)a.scrollIntoView({block:"nearest",inline:"center"})});
+ navLinks.forEach(a=>{const on=a.getAttribute("href")=="#"+id;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");if(on)$("navCurrent").textContent=a.textContent});
+ setNavOpen(false);
  const v=$(id);v.classList.remove("in");void v.offsetWidth;v.classList.add("in");
  v.querySelectorAll("[data-n]").forEach(count);
  window.scrollTo({top:0,behavior:"auto"});
@@ -597,7 +658,7 @@ let lastFocus=null;
 function openCU(i,from){
  const [name,iA,iB]=cu[i];const ing=iA+iB,p=ing/META_CU*100,gap=META_CU-ing;
  const E=ej.filter(r=>r[1]==name),FP=fa.filter(r=>r[1]==name);
- const G=P["En gestión"].r.filter(r=>r[0].includes(name));
+ const G=P["Propuestas identificadas sin gestión activa"].r.filter(r=>r[0].includes(name));
  const C=P["Cerrados"].r.filter(r=>r[1]==name);
  const D=P["Desestimadas"].r.filter(r=>r[0]==name);
  const Y=P["Vigencia 2027 y posteriores"].r.filter(r=>r[0]==name);
@@ -612,17 +673,17 @@ function openCU(i,from){
   <div class="bar"><i class="${p>=100?"ok":""}" style="--w:${Math.max(0,Math.min(p,100))}%"></i></div>
   <p class="note" style="margin-top:8px">Cumplimiento de la meta: <b>${f(p)}%</b> · 2026-A: $${f(iA)} M · 2026-B: $${f(iB)} M · Corte 1 dic 2026.</p>
   ${K.length?`<p class="note" style="margin-top:4px">Detalle por cuenta: ${K.map(k=>`${k[0]} $${f(k[1]+k[2])} M`).join(" · ")}.</p>`:""}
-  <h4>En ejecución (${E.length})</h4>
-  ${list(E,r=>`<div class="it"><b>${r[0]}</b><span>${r[2]} · ${r[4]}<br>Valor ${val(r[3])} · Aporte entidad ${val(r[5])}</span></div>`,"Sin proyectos en ejecución. Es una oportunidad para la meta 2026.")}
+  <h4>Ejecución, suspensión y cierre (${E.length})</h4>
+  ${list(E,r=>`<div class="it"><b>${r[0]}</b><span>${r[2]} · ${r[4]}<br>Valor ${val(r[3])} · Aporte entidad ${val(r[5])}</span></div>`,"Sin proyectos en ejecución, suspensión o cierre.")}
   ${FP.length?`<h4>Facturación y recursos pendientes (${FP.length})</h4>`+FP.map(r=>`<div class="it"><b>${r[0]}</b><span>Aporte ${val(r[2])} · Facturado pend.* ${val(r[3])} · Por facturar* ${val(r[4])} · Por reclasificar* ${val(r[5])}<br>${r[6]}</span></div>`).join(""):""}
   <h4>Agenda de gestión (${A.length})</h4>
   ${list(A,g=>`<div class="it"><b>${g.t}</b>${chips(g)}</div>`,name=="Chiquinquirá"?"Sin gestiones específicas relacionadas con el Área de Proyectos identificadas en el presente seguimiento.":"Sin gestiones registradas.")}
-  <h4>Propuestas en gestión (${G.length})</h4>
-  ${list(G,r=>`<div class="it"><b>${r[2]}</b><span>${r[1]} · ${val(r[3])} · ${r[4]}</span></div>`,"Sin propuestas en gestión registradas.")}
+  <h4>Propuestas identificadas sin gestión activa (${G.length})</h4>
+  ${list(G,r=>`<div class="it"><b>${r[2]}</b><span>${r[1]} · ${val(r[3])} · ${r[4]}</span></div>`,"Sin propuestas identificadas sin gestión activa.")}
   ${Y.length?`<h4>Vigencia 2027 y posteriores (${Y.length})</h4>`+Y.map(r=>`<div class="it"><b>${r[2]}</b><span>${r[1]} · ${val(r[3])} · ${r[4]}</span></div>`).join(""):""}
   ${C.length?`<h4>Cerrados (${C.length})</h4>`+C.map(r=>`<div class="it"><b>${r[0]}</b><span>${r[2]} · Valor ${val(r[3])} · ${r[5]}</span></div>`).join(""):""}
   ${D.length?`<h4>Desestimadas (${D.length})</h4>`+D.map(r=>`<div class="it"><b>${r[2]}</b><span>${r[1]} · ${val(r[3])} · ${r[4]}</span></div>`).join(""):""}
-  <button class="mbtn" id="mdGo" type="button">Ver proyectos en ejecución →</button><button class="mbtn o" id="mdAg" type="button">Ver agenda de gestión</button>
+  <button class="mbtn" id="mdGo" type="button">Ver ejecución y cierre →</button><button class="mbtn o" id="mdAg" type="button">Ver agenda de gestión</button>
  </div>`;
  lastFocus=from||null;
  const ov=$("ov");ov.classList.add("open");ov.setAttribute("aria-hidden","false");
